@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BEARSTEEL | Accesorios off-road y overland</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F5F4EF;--surface:#FFFFFF;--ink:#202822;--muted:#59645C;--line:#D8DDD5;
+  --forest:#E3E9DF;--forest-ink:#1C2A20;--signal:#D9AA37;--signal-ink:#1A1A12;--topo:#647B68;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Barlow",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;line-height:1;margin:0;letter-spacing:.01em}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+
+/* Cabecera */
+header{background:var(--forest);color:var(--forest-ink);position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+.bar{display:flex;align-items:center;gap:28px;min-height:68px}
+.logo{display:flex;align-items:center}
+.logo-image{display:block;width:190px;height:auto;max-width:42vw}
+nav{display:flex;gap:6px;margin-left:auto;align-items:center}
+nav a,nav summary{padding:10px 14px;font-weight:600;cursor:pointer;list-style:none;border-radius:6px}
+nav summary::-webkit-details-marker{display:none}
+nav a:hover,nav summary:hover{background:rgba(255,255,255,.1)}
+.dd{position:relative}
+.dd .menu{position:absolute;top:100%;left:0;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-width:210px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.dd .menu a{display:block;padding:9px 12px}
+.dd .menu a:hover{background:var(--bg)}
+.tools{display:flex;gap:10px;align-items:center}
+.cart{background:var(--signal);color:var(--signal-ink);font-weight:700;border:0;border-radius:6px;padding:9px 14px;cursor:pointer;font:inherit;font-weight:700}
+.burger{display:none;background:none;border:2px solid currentColor;color:inherit;border-radius:6px;padding:7px 11px;font:inherit;font-weight:600;cursor:pointer}
+
+/* Hero */
+.hero{background:linear-gradient(90deg,rgba(245,244,239,.72) 0%,rgba(245,244,239,.4) 42%,rgba(245,244,239,.12) 100%),url("./MITSUBISHI.jpeg") center 55%/cover;color:var(--forest-ink);position:relative;overflow:hidden}
+.hero svg.topo{position:absolute;inset:0;width:100%;height:100%;opacity:.16;color:var(--forest-ink)}
+.hero .wrap{position:relative;padding-top:84px;padding-bottom:92px}
+.hero h1{font-size:clamp(52px,9vw,116px);font-weight:800;max-width:11ch;text-transform:uppercase}
+.hero p{max-width:46ch;font-size:19px;margin:22px 0 32px;color:color-mix(in srgb,var(--forest-ink) 82%,transparent)}
+.btn{display:inline-block;background:var(--signal);color:var(--signal-ink);font-weight:700;padding:14px 26px;border-radius:6px;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor;margin-left:10px}
+
+/* Secciones */
+section{padding:72px 0}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:30px}
+.sec-h h2{font-size:clamp(36px,5vw,56px);font-weight:700;text-transform:uppercase}
+.sec-h a{font-weight:600;border-bottom:2px solid var(--signal)}
+
+/* Vehículos */
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.veh{position:relative;width:100%;aspect-ratio:4/3;border:0;border-radius:10px;overflow:hidden;background:var(--forest);color:var(--forest-ink);display:flex;align-items:end;padding:20px;text-align:left;font:inherit;cursor:pointer;isolation:isolate}
+.veh svg{position:absolute;inset:0;width:100%;height:100%;opacity:.2;z-index:-1;transition:transform .5s,opacity .3s}
+.veh:hover svg{transform:scale(1.08);opacity:.35}
+.veh-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7;z-index:-2}
+.veh-name{display:block;font-size:36px;font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:700;line-height:1;text-transform:uppercase}
+.veh small{display:block;font-size:14px;opacity:.8;margin-top:4px}
+
+/* Menú lateral de modelos */
+.vehicle-drawer{position:fixed;inset:0;z-index:40;visibility:hidden;pointer-events:none}
+.vehicle-drawer.open{visibility:visible;pointer-events:auto}
+.drawer-backdrop{position:absolute;inset:0;background:rgba(20,28,23,.55);opacity:0;transition:opacity .25s}
+.drawer-panel{position:absolute;top:0;right:0;width:min(420px,92vw);height:100%;background:var(--surface);box-shadow:-12px 0 40px rgba(0,0,0,.25);padding:28px;transform:translateX(100%);transition:transform .25s;overflow-y:auto}
+.vehicle-drawer.open .drawer-backdrop{opacity:1}
+.vehicle-drawer.open .drawer-panel{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.drawer-head h2{font-size:42px;text-transform:uppercase}
+.drawer-close{background:transparent;border:2px solid var(--ink);border-radius:6px;color:var(--ink);padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+.model-list{display:grid;gap:10px}
+.model-button{width:100%;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:16px 18px;text-align:left;font:inherit;font-weight:700;cursor:pointer}
+.model-button:hover,.model-button:focus-visible{border-color:var(--signal);background:var(--forest)}
+.product-status{margin:-14px 0 20px;color:var(--muted)}
+.product-filter{display:grid;grid-template-columns:repeat(2,minmax(180px,1fr)) auto;gap:16px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:24px}
+.product-filter[hidden]{display:none}
+.product-filter label{display:grid;gap:6px;font-weight:600}
+.product-filter select{width:100%;padding:12px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.filter-actions{display:flex;gap:8px}
+.filter-actions .btn{padding:12px 18px}
+.filter-actions .btn.secondary{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.filter-note{grid-column:1/-1;margin:0;color:var(--muted);font-size:14px}
+
+/* Categorías */
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cat{border-radius:10px;padding:44px 32px;min-height:240px;display:flex;flex-direction:column;justify-content:end;gap:10px}
+.cat.a{background:var(--signal);color:var(--signal-ink)}
+.cat.b{background:var(--surface);border:2px solid var(--ink)}
+.cat h3{font-size:52px;font-weight:800;text-transform:uppercase}
+.cat p{margin:0;max-width:34ch}
+
+/* Manifiesto */
+.manifesto{background:var(--forest);color:var(--forest-ink);text-align:center}
+.manifesto h2{font-size:clamp(40px,6vw,76px);font-weight:800;text-transform:uppercase;margin-bottom:20px}
+.manifesto p{max-width:60ch;margin:0 auto;font-size:20px;color:color-mix(in srgb,var(--forest-ink) 85%,transparent)}
+
+/* Productos */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.prod{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.prod .ph{aspect-ratio:1;background:var(--bg);display:grid;place-items:center;color:var(--topo)}
+.prod .ph svg{width:46%;opacity:.7}
+.prod .info{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod h3{font-size:24px;font-weight:700}
+.prod .fit{color:var(--muted);font-size:14px}
+.prod .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
+.price{font-weight:700;font-size:19px}
+.add{background:var(--forest);color:var(--forest-ink);border:0;border-radius:6px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
+.add:hover{background:var(--ink);color:var(--bg)}
+.tag{align-self:flex-start;background:var(--signal);color:var(--signal-ink);font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px}
+
+/* Boletín */
+.news{background:var(--surface);border-block:1px solid var(--line)}
+.news .wrap{display:flex;gap:40px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.news h2{font-size:clamp(32px,4vw,46px);font-weight:700;max-width:16ch}
+.news form{display:flex;gap:10px;flex:1;min-width:280px;max-width:480px}
+.news input{flex:1;padding:14px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+#msg{width:100%;margin:8px 0 0;color:var(--muted);min-height:1.4em}
+
+/* Pie */
+footer{background:var(--forest);color:var(--forest-ink);padding:52px 0 28px}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer h3{font-size:24px;font-weight:700;margin-bottom:12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a:hover{color:var(--signal)}
+.social-links{display:flex;flex-wrap:wrap;gap:8px}
+.social-links span{border:1px solid rgba(28,42,32,.28);border-radius:999px;padding:4px 10px;font-size:14px}
+.copy{border-top:1px solid rgba(255,255,255,.18);margin-top:36px;padding-top:18px;font-size:14px;opacity:.8}
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:#25A244;color:#fff;font-weight:700;border-radius:999px;padding:13px 20px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:30}
+
+@media (max-width:900px){
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .vgrid{grid-template-columns:repeat(2,1fr)}
+  .burger{display:block;margin-left:auto}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--forest);flex-direction:column;align-items:stretch;padding:10px 20px 20px;margin:0}
+  nav.open{display:flex}
+  .dd .menu{position:static;box-shadow:none;background:rgba(255,255,255,.08);color:inherit;border:0}
+  .dd .menu a:hover{background:rgba(255,255,255,.1)}
+  .tools{margin-left:0}
+}
+@media (max-width:620px){
+  section{padding:52px 0}
+  .vgrid,.cats,.fcols{grid-template-columns:1fr}
+  .btn.ghost{margin:10px 0 0}
+  .veh{aspect-ratio:16/9}
+  .drawer-panel{padding:24px 20px}
+  .product-filter{grid-template-columns:1fr}
+  .filter-actions{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#inicio" aria-label="BEARSTEEL, inicio"><img class="logo-image" src="./BEARSTEEL%20LETRAS.png" alt="BEARSTEEL"></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav" aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#vehiculos">Marcas</a>
+      <a href="#productos">Productos</a>
+      <a href="#nosotros">Quiénes somos</a>
+      <a href="#contacto">Contacto</a>
+      <span class="tools"><button class="cart" id="cart" type="button">Carrito (<span id="cc">0</span>)</button></span>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <svg class="topo" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
+      <path d="M-20 420C120 360 200 440 340 380S560 300 820 360"/>
+      <path d="M-20 370C130 310 210 390 350 330S570 250 820 310"/>
+      <path d="M-20 320C140 260 220 340 360 280S580 200 820 260"/>
+      <path d="M-20 270C150 210 230 290 370 230S590 150 820 210"/>
+      <path d="M-20 220C160 160 240 240 380 180S600 100 820 160"/>
+      <path d="M-20 170C170 110 250 190 390 130S610 50 820 110"/>
+      <path d="M-20 120C180 60 260 140 400 80S620 0 820 60"/>
+      <path d="M-20 470C110 410 190 490 330 430S550 350 820 410"/>
+    </svg>
+    <div class="wrap">
+      <h1>Llega más lejos con tu 4x4</h1>
+      <p>Canastillas, defensas, skid plates y equipo overland diseñado y fabricado en México para quienes no se quedan en el asfalto.</p>
+      <a class="btn" href="#vehiculos">Elige tu 4x4</a>
+      <a class="btn ghost" href="#productos">Ver productos</a>
+    </div>
+  </div>
+
+  <section id="vehiculos">
+    <div class="wrap">
+      <div class="sec-h"><h2>Elige tu 4x4</h2></div>
+      <div class="vgrid" id="vgrid"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap cats">
+      <a class="cat a" href="#productos"><h3>Overland</h3><p>Tiendas, racks, almacenamiento y equipo para tus viajes fuera del asfalto.</p></a>
+      <a class="cat b" href="#productos"><h3>Merch</h3><p>Gorras, playeras y calcas para llevar la aventura puesta.</p></a>
+    </div>
+  </section>
+
+  <section class="manifesto" id="nosotros">
+    <div class="wrap">
+      <h2>La aventura es necesaria</h2>
+      <p>Creemos que una vida interesante se mide en caminos recorridos. Por eso diseñamos y fabricamos productos que te ayudan a llegar más lejos con tu 4x4 y a volver con historias que contar.</p>
+    </div>
+  </section>
+
+  <section id="productos">
+    <div class="wrap">
+      <div class="sec-h"><h2 id="products-title">Productos disponibles</h2></div>
+      <p class="product-status" id="product-status" role="status">Elige tu marca y modelo.</p>
+      <form class="product-filter" id="product-filter" hidden>
+        <label for="filter-year">Año (opcional)
+          <select id="filter-year">
+            <option value="">Cualquier año</option>
+          </select>
+        </label>
+        <label for="filter-config"><span id="filter-config-label">Clase / configuración (opcional)</span>
+          <select id="filter-config">
+            <option value="">Cualquier configuración</option>
+          </select>
+        </label>
+        <div class="filter-actions">
+          <button class="btn" type="submit">Buscar</button>
+          <button class="btn secondary" type="reset">Mostrar todos</button>
+        </div>
+        <p class="filter-note" id="filter-note">Los filtros son opcionales. Si no eliges año o configuración, se mostrarán todos los productos del modelo.</p>
+      </form>
+      <div class="pgrid" id="pgrid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <div class="news">
+    <div class="wrap" style="padding-top:44px;padding-bottom:44px">
+      <h2>Entérate antes que nadie de las novedades</h2>
+      <div style="flex:1;min-width:280px;max-width:480px">
+        <form id="nf" style="max-width:none">
+          <input type="email" id="em" placeholder="Tu correo electrónico" aria-label="Correo electrónico" required>
+          <button class="btn" type="submit">Suscribirme</button>
+        </form>
+        <p id="msg" role="status"></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <div class="logo"><img class="logo-image" src="./BEARSTEEL%20LETRAS.png" alt="BEARSTEEL"></div>
+        <p style="max-width:34ch;opacity:.85">Accesorios off-road y overland hechos en México.</p>
+      </div>
+      <div>
+        <h3>Navega</h3>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#vehiculos">Marcas</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#nosotros">Quiénes somos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contáctanos</h3>
+        <ul>
+          <li>Correo: por definir</li>
+          <li>WhatsApp: por definir</li>
+        </ul>
+        <div class="social-links" aria-label="Redes sociales">
+          <span>Facebook</span>
+          <span>Instagram</span>
+          <span>YouTube</span>
+          <span>TikTok</span>
+        </div>
+      </div>
+    </div>
+    <div class="copy">© 2026 BEARSTEEL. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<a class="wa" href="#contacto">Solicitar cotización</a>
+
+<div class="vehicle-drawer" id="vehicle-drawer" aria-hidden="true">
+  <div class="drawer-backdrop" data-close-drawer></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <h2 id="drawer-title">Modelos</h2>
+      <button class="drawer-close" type="button" data-close-drawer aria-label="Cerrar menú de modelos">Cerrar</button>
+    </div>
+    <div class="model-list" id="model-list"></div>
+  </aside>
+</div>
+
+<script>
+const vehicles=[
+  {make:"Jeep",models:["Cherokee XJ","Gladiator","Grand Cherokee","Rubicon","Wrangler JK","Wrangler JL","Wrangler TJ"]},
+  {make:"Mitsubishi",image:"./logomitsubishi.jpg",models:["L200","Montero","Pajero"]},
+  {make:"Nissan",models:["Frontier","NP300"]},
+  {make:"Toyota",models:["FJ Cruiser","Hilux","Tacoma","Tundra"]},
+  {make:"Suzuki",models:["Jimny"]},
+  {make:"Otros",models:["Polaris","Can-Am","Ford","Chevrolet","RAM","GMC"]}
+
+];
+const topo=n=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M-10 ${220+n*6}C80 ${170+n*8} 140 ${240-n*4} 230 ${190+n*3}S340 ${130+n*5} 410 ${170-n*3}"/><path d="M-10 ${180+n*6}C80 ${130+n*8} 140 ${200-n*4} 230 ${150+n*3}S340 ${90+n*5} 410 ${130-n*3}"/><path d="M-10 ${140+n*6}C80 ${90+n*8} 140 ${160-n*4} 230 ${110+n*3}S340 ${50+n*5} 410 ${90-n*3}"/><path d="M-10 ${100+n*6}C80 ${50+n*8} 140 ${120-n*4} 230 ${70+n*3}S340 ${10+n*5} 410 ${50-n*3}"/></svg>`;
+const vgrid=document.getElementById("vgrid");
+const vehicleDrawer=document.getElementById("vehicle-drawer");
+const drawerTitle=document.getElementById("drawer-title");
+const modelList=document.getElementById("model-list");
+const pgrid=document.getElementById("pgrid");
+const productStatus=document.getElementById("product-status");
+const productsTitle=document.getElementById("products-title");
+const productFilter=document.getElementById("product-filter");
+const filterYear=document.getElementById("filter-year");
+const filterConfig=document.getElementById("filter-config");
+const filterConfigLabel=document.getElementById("filter-config-label");
+const filterNote=document.getElementById("filter-note");
+let selectedMake="";
+let selectedModel="";
+vgrid.innerHTML=vehicles.map((vehicle,i)=>`<button class="veh" type="button" data-make="${i}">${vehicle.image?`<img class="veh-image" src="${vehicle.image}" alt="">`:""}${topo(i)}<span><strong class="veh-name">${vehicle.make}</strong><small>Selecciona un modelo</small></span></button>`).join("");
+vgrid.addEventListener("click",e=>{
+  const card=e.target.closest("[data-make]");
+  if(!card)return;
+  const vehicle=vehicles[Number(card.dataset.make)];
+  selectedMake=vehicle.make;
+  selectedModel="";
+  productFilter.hidden=true;
+  drawerTitle.textContent=vehicle.make;
+  modelList.innerHTML=vehicle.models.map(model=>`<button class="model-button" type="button" data-model="${model}">${model}</button>`).join("");
+  pgrid.replaceChildren();
+  productsTitle.textContent="Productos disponibles";
+  productStatus.textContent=`Seleccionaste ${selectedMake}. Elige un modelo.`;
+  openDrawer();
+});
+
+function openDrawer(){
+  vehicleDrawer.classList.add("open");
+  vehicleDrawer.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  vehicleDrawer.querySelector(".drawer-close").focus();
+}
+
+function closeDrawer(){
+  vehicleDrawer.classList.remove("open");
+  vehicleDrawer.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+}
+
+vehicleDrawer.addEventListener("click",e=>{
+  if(e.target.closest("[data-close-drawer]"))closeDrawer();
+});
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&vehicleDrawer.classList.contains("open"))closeDrawer();
+});
+
+const prods=[
+  {name:"Canastilla de techo",fit:"Tacoma, Gladiator, FJ Cruiser",models:["Tacoma","Gladiator","FJ Cruiser"],price:"$7,490",isNew:true,compatibility:{
+    "Tacoma":{yearFrom:2005,configurations:["Cabina sencilla","Cabina doble","Cabina extendida"]},
+    "Gladiator":{yearFrom:2020,configurations:["Batea mediana"]},
+    "FJ Cruiser":{yearFrom:2007,yearTo:2014,configurations:["Configuración estándar"]}
+  }},
+  {name:"Defensa frontal",fit:"Wrangler JK / JL",models:["Wrangler JK","Wrangler JL"],price:"$9,950",isNew:false,compatibility:{
+    "Wrangler JK":{yearFrom:2007,yearTo:2018,configurations:["2 puertas","4 puertas"]},
+    "Wrangler JL":{yearFrom:2018,configurations:["2 puertas","4 puertas"]}
+  }},
+  {name:"Rack para equipaje",fit:"Cherokee XJ",models:["Cherokee XJ"],price:"$4,120",isNew:false,compatibility:{
+    "Cherokee XJ":{yearFrom:1984,yearTo:2001,configurations:["2 puertas","4 puertas"]}
+  }},
+  {name:"Skid plate de motor",fit:"Jimny",models:["Jimny"],price:"$3,280",isNew:true,compatibility:{
+    "Jimny":{yearFrom:2019,configurations:["Configuración estándar"]}
+  }}
+];
+const currentYear=new Date().getFullYear();
+const modelProfiles={
+  "Cherokee XJ":{yearFrom:1984,yearTo:2001,configurations:["2 puertas","4 puertas"]},
+  "Gladiator":{yearFrom:2020,yearTo:currentYear,configurations:["Batea mediana"],configLabel:"Tamaño de batea"},
+  "Wrangler JK":{yearFrom:2007,yearTo:2018,configurations:["2 puertas","4 puertas"]},
+  "Wrangler JL":{yearFrom:2018,yearTo:currentYear,configurations:["2 puertas","4 puertas"]},
+  "FJ Cruiser":{yearFrom:2007,yearTo:2014,configurations:["Configuración estándar"]},
+  "Jimny":{yearFrom:2019,yearTo:currentYear,configurations:["Configuración estándar"]},
+  "L200":{yearFrom:1978,yearTo:currentYear,configurations:["Cabina sencilla","Cabina doble","Cabina extendida"],configLabel:"Cabina"},
+  "Frontier":{yearFrom:1997,yearTo:currentYear,configurations:["Cabina sencilla","Cabina doble","Cabina extendida"],configLabel:"Cabina"},
+  "NP300":{yearFrom:2008,yearTo:currentYear,configurations:["Cabina sencilla","Cabina doble","Cabina extendida"],configLabel:"Cabina"},
+  "Hilux":{yearFrom:1968,yearTo:currentYear,configurations:["Cabina sencilla","Cabina doble","Cabina extendida"],configLabel:"Cabina"},
+  "Tacoma":{yearFrom:1995,yearTo:currentYear,configurations:["Cabina sencilla","Cabina doble","Cabina extendida"],configLabel:"Cabina"},
+  "Tundra":{yearFrom:1999,yearTo:currentYear,configurations:["Cabina sencilla","Cabina doble","Cabina extendida"],configLabel:"Cabina"},
+  "Ford":{yearFrom:1970,yearTo:currentYear,configurations:["Cabina sencilla","Cabina doble","Cabina extendida"],configLabel:"Cabina"},
+  "Chevrolet":{yearFrom:1970,yearTo:currentYear,configurations:["Cabina sencilla","Cabina doble","Cabina extendida"],configLabel:"Cabina"},
+  "RAM":{yearFrom:1970,yearTo:currentYear,configurations:["Cabina sencilla","Cabina doble","Cabina extendida"],configLabel:"Cabina"},
+  "GMC":{yearFrom:1970,yearTo:currentYear,configurations:["Cabina sencilla","Cabina doble","Cabina extendida"],configLabel:"Cabina"}
+};
+const ico='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M8 40l8-18h32l8 18v10H8z"/><circle cx="20" cy="50" r="6"/><circle cx="44" cy="50" r="6"/><path d="M22 22l-2 10h24l-2-10"/></svg>';
+
+function populateProductFilter(model){
+  const profile=modelProfiles[model]||{yearFrom:1970,yearTo:currentYear,configurations:[]};
+  filterYear.innerHTML='<option value="">Cualquier año</option>';
+  for(let year=profile.yearTo;year>=profile.yearFrom;year--)filterYear.add(new Option(year,year));
+  const configLabel=profile.configLabel||"Clase / configuración";
+  filterConfig.innerHTML=`<option value="">Cualquier ${configLabel.toLowerCase()}</option>`;
+  profile.configurations.forEach(config=>filterConfig.add(new Option(config,config)));
+  filterConfig.disabled=profile.configurations.length===0;
+  filterConfigLabel.textContent=`${configLabel} (opcional)`;
+  filterNote.textContent=`Los filtros son opcionales. Si no eliges año o ${configLabel.toLowerCase()}, se mostrarán todos los productos del modelo.`;
+  productFilter.hidden=false;
+}
+
+function matchesCriteria(product,model,year,config){
+  const compatibility=product.compatibility?.[model];
+  if(!compatibility)return true;
+  const yearMatches=!year||Number(year)>=compatibility.yearFrom&&(!compatibility.yearTo||Number(year)<=compatibility.yearTo);
+  const configMatches=!config||compatibility.configurations.includes(config);
+  return yearMatches&&configMatches;
+}
+
+function renderProducts(model,year="",config=""){
+  const available=prods.filter(product=>product.models.includes(model)&&matchesCriteria(product,model,year,config));
+  productsTitle.textContent=`Accesorios para ${selectedMake} ${model}`;
+  const precise=year||config;
+  productStatus.textContent=available.length
+    ? `${available.length} producto${available.length===1?"":"s"} disponible${available.length===1?"":"s"}${precise?" con esos criterios":" para este modelo"}.`
+    : `No encontramos productos${precise?" con esos criterios":" para este modelo"}. Prueba otra búsqueda.`;
+  pgrid.innerHTML=available.map(product=>`<article class="prod"><div class="ph">${ico}</div><div class="info">${product.isNew?'<span class="tag">Nuevo</span>':''}<h3>${product.name}</h3><span class="fit">Compatible con: ${product.fit}</span><div class="row"><span class="price">${product.price}</span><button class="add" type="button">Agregar</button></div></div></article>`).join("");
+}
+
+modelList.addEventListener("click",e=>{
+  const button=e.target.closest("[data-model]");
+  if(!button)return;
+  const model=button.dataset.model;
+  selectedModel=model;
+  closeDrawer();
+  populateProductFilter(model);
+  renderProducts(model);
+  document.getElementById("productos").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+productFilter.addEventListener("submit",e=>{
+  e.preventDefault();
+  renderProducts(selectedModel,filterYear.value,filterConfig.value);
+});
+
+productFilter.addEventListener("reset",()=>{
+  requestAnimationFrame(()=>renderProducts(selectedModel));
+});
+
+let count=0;const cc=document.getElementById("cc");
+document.addEventListener("click",e=>{if(e.target.classList.contains("add")){count++;cc.textContent=count}});
+
+const burger=document.getElementById("burger"),nav=document.getElementById("nav");
+burger.addEventListener("click",()=>{const o=nav.classList.toggle("open");burger.setAttribute("aria-expanded",o)});
+nav.addEventListener("click",e=>{if(e.target.tagName==="A")nav.classList.remove("open")});
+
+document.getElementById("nf").addEventListener("submit",e=>{e.preventDefault();document.getElementById("msg").textContent="¡Listo! Te avisaremos de las próximas novedades.";e.target.reset()});
+</script>
+</body>
+</html>
